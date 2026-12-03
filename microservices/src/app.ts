@@ -1,6 +1,7 @@
 import { Elysia, t } from "elysia";
 import { getCatalogProducts } from "./catalog";
 
+
 const CatalogProductSchema = t.Object({
   id: t.String(),
   name: t.String(),
@@ -23,10 +24,13 @@ const CatalogValidationErrorSchema = t.Object({
   }),
 });
 
-
-
-
 export const app = new Elysia().get(
+  "/health",
+  () => ({ status: "ok" as const }),
+  {
+    response: t.Object({ status: t.Literal("ok") }),
+  },
+).get(
   "/api/v1/catalog/products",
   ({ query, set }) => {
     const value = query.available;
@@ -53,5 +57,3 @@ export const app = new Elysia().get(
     },
   },
 )
-
-
